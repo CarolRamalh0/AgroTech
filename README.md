@@ -3,6 +3,7 @@
 Plataforma web de gestão de plantações para pequenos produtores, desenvolvida em **React** para o PBL Agrotech.
 
 - **Site no ar:** https://agro-tech-lime.vercel.app
+- **Vídeo pitch:** https://youtu.be/5iFmegMa__0
 
 ## Funcionalidades
 
