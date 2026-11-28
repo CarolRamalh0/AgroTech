@@ -69,6 +69,30 @@ export default class Plantacao {
     return diferencaEmDias(hoje, this.getDataColheitaPrevista());
   }
 
+  /**
+   * Necessidade de água da plantação (m³), calculada pela integral da curva
+   * hídrica da cultura. 1 mm de lâmina em 1 ha = 10 m³.
+   */
+  calcularNecessidadeHidrica(eto, hoje = hojeISO()) {
+    const curva = this.#cultura.curvaHidrica;
+    const ciclo = this.#cultura.cicloDias;
+    const diaAtual = this.#dataColheitaReal
+      ? ciclo
+      : Math.min(ciclo, Math.max(0, diferencaEmDias(this.#dataPlantio, hoje)));
+
+    const laminaTotalMm = curva.calcularLamina(eto);
+    const laminaConsumidaMm = curva.calcularLamina(eto, 0, diaAtual);
+    const paraM3 = (mm) => mm * 10 * this.#areaHectares;
+
+    return {
+      diaAtual,
+      laminaTotalMm,
+      volumeTotalM3: paraM3(laminaTotalMm),
+      volumeConsumidoM3: paraM3(laminaConsumidaMm),
+      volumeRestanteM3: paraM3(laminaTotalMm - laminaConsumidaMm),
+    };
+  }
+
   estaAtiva() {
     return !this.#dataColheitaReal;
   }

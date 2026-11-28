@@ -1,0 +1,89 @@
+skinparam dpi 200
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam backgroundColor #FFFFFF
+skinparam padding 4
+skinparam nodesep 100
+skinparam ranksep 110
+skinparam linetype polyline
+skinparam titleFontSize 22
+skinparam titleFontColor #1F4D2B
+skinparam titleFontStyle bold
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1F4D2B
+  BorderThickness 1.4
+  HeaderBackgroundColor #2E7D32
+  FontColor #FFFFFF
+  FontStyle bold
+  FontSize 14
+  AttributeFontName "DejaVu Sans Mono"
+  AttributeFontSize 11
+  AttributeFontColor #1C2A1F
+  StereotypeFontColor #E8F5E9
+  StereotypeFontSize 10
+  ArrowColor #1F4D2B
+  ArrowThickness 1.4
+  ArrowFontColor #1F4D2B
+  ArrowFontSize 11
+  ArrowFontStyle italic
+}
+skinparam class<<catalogo>> {
+  HeaderBackgroundColor #8D6E00
+  BorderColor #6D5500
+}
+skinparam class<<enumeracao>> {
+  HeaderBackgroundColor #1565C0
+  BorderColor #0D47A1
+}
+skinparam class<<tipo>> {
+  HeaderBackgroundColor #616161
+  BorderColor #424242
+}
+skinparam package {
+  BackgroundColor #F7FAF5
+  BorderColor #9DB7A2
+  FontColor #1F4D2B
+  FontSize 13
+  FontStyle bold
+  Style rectangle
+}
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #F9A825
+  FontSize 11
+  FontColor #3E2F00
+}
+skinparam legend {
+  BackgroundColor #F7FAF5
+  BorderColor #9DB7A2
+  FontSize 11
+}
+hide circle
+hide empty members
+hide <<catalogo>> stereotype
+hide <<tipo>> stereotype
+skinparam class<<abstract>> {
+  HeaderBackgroundColor #8D6E00
+  BorderColor #6D5500
+}
+skinparam class<<enumeration>> {
+  HeaderBackgroundColor #1565C0
+  BorderColor #0D47A1
+}
+skinparam class<<dataType>> {
+  HeaderBackgroundColor #616161
+  BorderColor #424242
+}
+
+skinparam ClassFontColor #FFFFFF
+skinparam ClassFontName "DejaVu Sans"
+skinparam ClassFontSize 14
+skinparam ClassFontStyle bold
+skinparam ClassAttributeFontName "DejaVu Sans Mono"
+skinparam ClassStereotypeFontColor #FFFFFF
+skinparam packageTitleAlignment left

@@ -5,6 +5,7 @@ const LINKS = [
   { para: "/", texto: "Início" },
   { para: "/culturas", texto: "Culturas" },
   { para: "/plantacoes", texto: "Plantações" },
+  { para: "/sustentabilidade", texto: "Sustentabilidade" },
   { para: "/sobre", texto: "Sobre" },
 ];
 

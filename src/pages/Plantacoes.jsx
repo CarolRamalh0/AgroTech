@@ -103,7 +103,7 @@ export default function Plantacoes() {
     <section className="container secao">
       <div className="cabecalho-pagina">
         <div>
-          <span className="selo selo--estatico">Nova na Fase 6</span>
+          <span className="selo selo--estatico">Criada na Fase 6</span>
           <h1>Gestão de Plantações</h1>
           <p className="texto-suave">
             Cadastre seus plantios, acompanhe o ciclo de cada cultura e saiba a hora certa de colher.

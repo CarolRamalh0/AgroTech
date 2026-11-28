@@ -1,0 +1,150 @@
+@startuml agrotech-diagrama-de-classes
+!include estilo.iuml
+
+title Agrotech · Diagrama de Classes UML (Fase 6)
+
+  class Produtor {
+    - nome: string
+    - email: string
+    --
+    + «create» Produtor(dados: object)
+    + adicionarPropriedade(propriedade: Propriedade): void
+    + getAreaTotal(): number
+    + toJSON(): object
+    + {static} fromJSON(dados: object): Produtor
+  }
+
+  class Propriedade {
+    - id: string
+    - nome: string
+    - localizacao: string
+    - areaTotalHa: number
+    --
+    + «create» Propriedade(dados: object)
+    + getAreaPlantada(): number
+    + getAreaDisponivel(): number
+    + buscarPlantacao(id: string): Plantacao
+    + adicionarPlantacao(plantacao: Plantacao): void
+    + atualizarPlantacao(id: string, dados: object): void
+    + removerPlantacao(id: string): void
+    + colherPlantacao(id: string, data?: string): void
+    - validarArea(area: number, disponivel: number): void
+    + toJSON(): object
+    + {static} fromJSON(dados: object): Propriedade
+  }
+
+  class Plantacao {
+    - id: string
+    - areaHectares: number
+    - dataPlantio: string
+    - dataColheitaReal: string [0..1]
+    - observacoes: string
+    --
+    + «create» Plantacao(dados: object)
+    + getDataColheitaPrevista(): string
+    + getStatus(hoje?: string): Status
+    + getProgresso(hoje?: string): number
+    + getDiasParaColheita(hoje?: string): number
+    + estaAtiva(): boolean
+    + colher(data?: string): void
+    + toJSON(): object
+    + {static} fromJSON(dados: object): Plantacao
+  }
+
+  enum Status <<enumeration>> {
+    PLANEJADA
+    CRESCIMENTO
+    PRONTA
+    COLHIDA
+  }
+
+  abstract class Cultura <<abstract>> {
+    - id: string
+    - nome: string
+    - cicloDias: number
+    - tipoSolo: string
+    - icone: string
+    --
+    + «create» Cultura(dados: object)
+    + calcularDataColheita(dataPlantio: string): string
+    + {abstract} getCategoria(): string
+    + {abstract} getDetalhe(): Detalhe
+  }
+
+  class Graos <<catalogo>> {
+    - produtividadeKgHa: number
+    --
+    + getCategoria(): string
+    + getDetalhe(): Detalhe
+  }
+
+  class Hortalica <<catalogo>> {
+    - espacamentoCm: number
+    --
+    + getCategoria(): string
+    + getDetalhe(): Detalhe
+  }
+
+  class Fruta <<catalogo>> {
+    - pesoMedioG: number
+    --
+    + getCategoria(): string
+    + getDetalhe(): Detalhe
+  }
+
+  class Detalhe <<dataType>> {
+    + rotulo: string
+    + valor: string
+  }
+
+' ===== Relacionamentos =====
+Produtor "1" *-right- "1..*" Propriedade : possui\n-propriedades
+Propriedade "1" *-right- "0..*" Plantacao : contém\n-plantacoes
+Plantacao "0..*" -down-> "1" Cultura : cultiva\n-cultura
+Plantacao .right.> Status : <<use>>
+
+Cultura <|-- Graos
+Cultura <|-- Hortalica
+Cultura <|-- Fruta
+Cultura .right.> Detalhe : <<use>>
+
+note as Destaques
+  <b>Destaques do modelo</b>
+  ----
+  <b>Encapsulamento:</b> atributos privados (#)
+  acessados por getters públicos (ex.: get nome()).
+  Listas são devolvidas como cópia.
+  ----
+  <b>Regra de negócio:</b> adicionarPlantacao() e
+  atualizarPlantacao() lançam erro se a área
+  ultrapassar a área disponível da propriedade.
+  ----
+  <b>Polimorfismo:</b> Cultura é abstrata; cada
+  subclasse implementa getCategoria() e getDetalhe().
+  ----
+  <b>Persistência:</b> toJSON() / fromJSON()
+  salvam e restauram os objetos no localStorage.
+end note
+
+note as Notacao
+  <b>Notação</b>
+  ----
+  <b>−</b> privado    <b>+</b> público
+  <u>sublinhado</u> estático    <i>itálico</i> abstrato
+  ----
+  ◆── composição
+  ──> associação
+  ──▷ herança
+  - - -> dependência
+  ----
+  <color:#2E7D32><b>■</b></color> Gestão da propriedade
+  <color:#8D6E00><b>■</b></color> Catálogo de culturas
+  <color:#1565C0><b>■</b></color> Enumeração  <color:#616161><b>■</b></color> Tipo de dado
+  ----
+  Datas: string ISO (AAAA-MM-DD)
+end note
+
+Produtor -[hidden]down- Destaques
+Destaques -[hidden]down- Notacao
+
+@enduml

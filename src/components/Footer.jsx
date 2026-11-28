@@ -1,12 +1,12 @@
 import { SITE } from "../data/siteConfig";
 
-export default function Footer() {
-  const ano = new Date().getFullYear();
+const ANO = new Date().getFullYear();
 
+export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <p>© {ano} {SITE.nome} · Projeto acadêmico PBL · Fase 6</p>
+        <p>© {ANO} {SITE.nome} · Projeto acadêmico PBL · Fase 7</p>
       </div>
     </footer>
   );

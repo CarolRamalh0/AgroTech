@@ -1,7 +1,6 @@
+/** Extrai o ID de um link do YouTube (watch, youtu.be, shorts ou embed) */
 export function getYouTubeId(url) {
   if (!url) return null;
-  const match = url.match(
-    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/
-  );
-  return match ? match[1] : null;
+  const padrao = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/;
+  return url.match(padrao)?.[1] ?? null;
 }

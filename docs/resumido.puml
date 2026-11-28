@@ -1,0 +1,64 @@
+@startuml agrotech-diagrama-resumido-video
+!include estilo.iuml
+skinparam dpi 220
+skinparam ClassAttributeFontSize 13
+skinparam ClassFontSize 16
+skinparam ArrowFontSize 13
+
+title Agrotech · Visão geral das classes
+
+  class Produtor {
+    - nome: string
+    - email: string
+    --
+    + adicionarPropriedade()
+    + getAreaTotal()
+  }
+  class Propriedade {
+    - nome: string
+    - areaTotalHa: number
+    --
+    + adicionarPlantacao()
+    + getAreaDisponivel()
+    + colherPlantacao()
+  }
+  class Plantacao {
+    - areaHectares: number
+    - dataPlantio: string
+    --
+    + getStatus(): Status
+    + getProgresso()
+    + colher()
+  }
+  enum Status <<enumeration>> {
+    PLANEJADA
+    CRESCIMENTO
+    PRONTA
+    COLHIDA
+  }
+
+  abstract class Cultura <<abstract>> {
+    - nome: string
+    - cicloDias: number
+    --
+    + calcularDataColheita()
+    + {abstract} getCategoria()
+  }
+  class Graos <<catalogo>> {
+    - produtividadeKgHa
+  }
+  class Hortalica <<catalogo>> {
+    - espacamentoCm
+  }
+  class Fruta <<catalogo>> {
+    - pesoMedioG
+  }
+
+Produtor "1" *-right- "1..*" Propriedade : composição
+Propriedade "1" *-right- "0..*" Plantacao : composição
+Plantacao "0..*" -down-> "1" Cultura : associação
+Plantacao .right.> Status : <<use>>
+Cultura <|-- Graos
+Cultura <|-- Hortalica : herança
+Cultura <|-- Fruta
+@enduml

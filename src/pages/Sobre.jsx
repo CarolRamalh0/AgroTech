@@ -5,6 +5,10 @@ const TECNOLOGIAS = [
   "Vite",
   "React Router",
   "JavaScript (classes e POO)",
+  "jQuery",
+  "Cálculo integral",
+  "Modelagem de dados",
+  "Python",
   "localStorage",
   "PlantUML",
   "Vercel",
@@ -15,7 +19,7 @@ export default function Sobre() {
     <section className="container secao">
       <h1>Sobre o projeto</h1>
       <p className="texto-suave">
-        Projeto desenvolvido para o PBL Agrotech, Fase 6.
+        Projeto desenvolvido para o PBL Agrotech, Fase 7.
       </p>
 
       <div className="grade">
@@ -39,11 +43,6 @@ export default function Sobre() {
         <div className="card">
           <h3>Links</h3>
           <ul className="info-lista">
-            <li>
-              <a href={SITE.repositorio} target="_blank" rel="noreferrer">
-                Repositório no GitHub
-              </a>
-            </li>
             {SITE.videoUrl && (
               <li>
                 <a href={SITE.videoUrl} target="_blank" rel="noreferrer">
@@ -51,6 +50,11 @@ export default function Sobre() {
                 </a>
               </li>
             )}
+            <li>
+              <a href={SITE.repositorio} target="_blank" rel="noreferrer">
+                Repositório no GitHub
+              </a>
+            </li>
           </ul>
         </div>
       </div>
